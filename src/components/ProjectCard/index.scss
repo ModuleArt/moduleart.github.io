@@ -56,10 +56,22 @@
     filter: var(--shadow-xl);
   }
 
+  @media (pointer: none), (pointer: coarse) {
+    &__tile:hover &__icon {
+      transform: none;
+      filter: var(--shadow-lg);
+    }
+  }
+
   @media (max-width: 768px) {
     &__tile {
       padding: var(--size-mx) 0;
       aspect-ratio: initial;
+    }
+
+    &__icon {
+      width: 128px;
+      height: 128px;
     }
   }
 

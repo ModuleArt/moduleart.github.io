@@ -11,6 +11,13 @@ export const Project_QuickColorPicker: Project = {
   githubPath: 'ModuleArt/quick-color-picker',
   donateUrl: 'https://opencollective.com/moduleart',
   downloads: [{ platform: Platform.win, fileExtension: FileExtension.msi, requirements: 'Windows 7+' }],
-  authorName: 'Eugene Volynko',
-  authorUrl: 'https://github.com/Beelink',
+  footerLinks: [
+    {
+      groupName: 'Developed by Eugene Volynko',
+      links: [
+        { text: 'GitHub', href: 'https://github.com/Beelink' },
+        { text: 'LinkedIn', href: 'https://www.linkedin.com/in/eugene-volynko' },
+      ],
+    },
+  ],
 }

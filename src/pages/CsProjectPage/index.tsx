@@ -3,10 +3,9 @@ import { Link } from '@/components/Link'
 import './index.scss'
 import { PageMeta } from '@/components/PageMeta'
 import { Props } from './Props'
+import { FooterLinks } from '@/components/FooterLinks'
 
 export const CsProjectPage: FC<Props> = ({ project }) => {
-  const authorName = 'Eugene Volynko'
-  const authorUrl = 'https://www.linkedin.com/in/eugene-volynko-a98564193'
   const appIcon = '/assets/images/projects/plain-budget/icon.webp'
   const iosUrl = 'https://apps.apple.com/app/id6742550265'
   // const androidUrl = ''
@@ -44,11 +43,7 @@ export const CsProjectPage: FC<Props> = ({ project }) => {
           <div className="cs-project-page__section-col">
             <img width={96} height={96} className="cs-project-page__app-icon" src={appIcon} alt={`${project.title} icon`} />
             <h1 className="cs-project-page__title">{project.title}</h1>
-            <h2 className="cs-project-page__description">
-              {project.shortDescription}
-              <br />
-              Developed by <Link className="cs-project-page__author" href={authorUrl} text={authorName} />
-            </h2>
+            <h2 className="cs-project-page__description">{project.shortDescription}</h2>
             <div className="cs-project-page__buttons">
               <div className="cs-project-page__button-holder">
                 <a className="cs-project-page__button" href={iosUrl} target="_blank">
@@ -205,18 +200,19 @@ export const CsProjectPage: FC<Props> = ({ project }) => {
             <img className="cs-project-page__screenshot-desktop" src="/assets/images/projects/plain-budget/desktop-home.webp" alt="PlainBudget Desktop" />
           </div>
         </div>
+      </div>
 
-        <div className="cs-project-page__buttons cs-project-page__buttons--centered">
-          <div className="cs-project-page__button-holder">
-            <a className="cs-project-page__button" href={macosUrl}>
-              <img width={32} height={32} src="/assets/images/icons/google-material-icons/ic:baseline-apple.svg" alt="Download" />
-              <div className="cs-project-page__button-text">
-                <div className="cs-project-page__button-text-prefix">Get macOS app on</div>
-                <div className="cs-project-page__button-text-postfix">App Store</div>
-              </div>
-            </a>
-          </div>
-          {/* <div className="cs-project-page__button-holder">
+      <div className="cs-project-page__buttons cs-project-page__buttons--centered">
+        <div className="cs-project-page__button-holder">
+          <a className="cs-project-page__button" href={macosUrl}>
+            <img width={32} height={32} src="/assets/images/icons/google-material-icons/ic:baseline-apple.svg" alt="Download" />
+            <div className="cs-project-page__button-text">
+              <div className="cs-project-page__button-text-prefix">Get macOS app on</div>
+              <div className="cs-project-page__button-text-postfix">App Store</div>
+            </div>
+          </a>
+        </div>
+        {/* <div className="cs-project-page__button-holder">
             <a className="cs-project-page__button" href={windowsUrl}>
               <img width={32} height={32} src="/assets/images/icons/google-material-icons/ic:baseline-window.svg" alt="Download" />
               <div className="cs-project-page__button-text">
@@ -225,8 +221,9 @@ export const CsProjectPage: FC<Props> = ({ project }) => {
               </div>
             </a>
           </div> */}
-        </div>
       </div>
+
+      {project.footerLinks && <FooterLinks groups={project.footerLinks} />}
     </div>
   )
 }

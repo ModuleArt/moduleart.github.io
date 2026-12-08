@@ -19,10 +19,10 @@ export const Header: FC = () => {
         </RouterLink>
       )}
       <ul className="header__links">
-        <li className="header__link">
+        <li>
           <Link text="GitHub" href="https://github.com/ModuleArt" />
         </li>
-        <li className="header__link">
+        <li>
           <Link text="About" href="/about" internal />
         </li>
       </ul>

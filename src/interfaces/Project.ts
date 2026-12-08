@@ -1,4 +1,6 @@
 import { Download } from './Download'
+import { LegalDocument } from './LegalDocument'
+import { LinkGroup } from './LinkGroup'
 import { ProjectFeature } from './ProjectFeature'
 
 export interface Project {
@@ -10,7 +12,7 @@ export interface Project {
   githubPath: string
   donateUrl?: string
   downloads: Download[]
-  authorName: string
-  authorUrl: string
   features?: ProjectFeature[]
+  documents?: LegalDocument[]
+  footerLinks?: LinkGroup[]
 }

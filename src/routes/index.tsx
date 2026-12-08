@@ -9,6 +9,7 @@ import { HomePage } from '@/pages/HomePage'
 import { AboutPage } from '@/pages/AboutPage'
 import { OsProjectPage } from '@/pages/OsProjectPage'
 import { CsProjectPage } from '@/pages/CsProjectPage'
+import { DocumentPage } from '@/pages/DocumentPage'
 
 export const routes: RouteRecord[] = [
   {
@@ -26,16 +27,38 @@ export const routes: RouteRecord[] = [
         path: routeDictionary.about(),
         element: <AboutPage />,
       },
-      ...mainConfig.csProjects.map((project) => ({
+      ...mainConfig.csProjects.map<RouteRecord>((project) => ({
         id: `CsProjectPage--${project.href}`,
-        path: routeDictionary.project(project.href),
+        path: routeDictionary.project(project),
         element: <CsProjectPage project={project} />,
       })),
-      ...mainConfig.osProjects.map((project) => ({
+      ...mainConfig.csProjects
+        .map((project) =>
+          project.documents
+            ? project.documents.map<RouteRecord>((document) => ({
+                id: `CsProjectDocumentPage--${document.href}`,
+                path: routeDictionary.document(project, document),
+                element: <DocumentPage project={project} document={document} />,
+              }))
+            : [],
+        )
+        .flat(),
+      ...mainConfig.osProjects.map<RouteRecord>((project) => ({
         id: `OsProjectPage--${project.href}`,
-        path: routeDictionary.project(project.href),
+        path: routeDictionary.project(project),
         element: <OsProjectPage project={project} />,
       })),
+      ...mainConfig.osProjects
+        .map((project) =>
+          project.documents
+            ? project.documents.map<RouteRecord>((document) => ({
+                id: `OsProjectDocumentPage--${document.href}`,
+                path: routeDictionary.document(project, document),
+                element: <DocumentPage project={project} document={document} />,
+              }))
+            : [],
+        )
+        .flat(),
       {
         id: '404',
         path: '*',

@@ -11,8 +11,6 @@ export const Project_PlainColor: Project = {
   githubPath: 'ModuleArt/plain-color',
   donateUrl: 'https://opencollective.com/moduleart/projects/plaincolor',
   downloads: [{ platform: Platform.mac, fileExtension: FileExtension.dmg, requirements: 'macOS 10.15+' }],
-  authorName: 'Eugene Volynko',
-  authorUrl: 'https://github.com/Beelink',
   features: [
     {
       icon: '/assets/images/icons/google-material-icons/ic:baseline-colorize.svg',
@@ -47,6 +45,15 @@ export const Project_PlainColor: Project = {
       icon: '/assets/images/icons/google-material-icons/ic:baseline-apple.svg',
       title: 'Great macOS support',
       description: 'Works on top of menu bar and fullscreen windows',
+    },
+  ],
+  footerLinks: [
+    {
+      groupName: 'Developed by Eugene Volynko',
+      links: [
+        { text: 'GitHub', href: 'https://github.com/Beelink' },
+        { text: 'LinkedIn', href: 'https://www.linkedin.com/in/eugene-volynko' },
+      ],
     },
   ],
 }

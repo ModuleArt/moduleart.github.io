@@ -1,5 +1,5 @@
 import { FC, useEffect, useState } from 'react'
-import { formatBytes } from '@/helpers/dataHelper'
+import { formatBytes } from '@/utils/bytes'
 import { Props } from './Props'
 import { Slider } from '@/components/Slider'
 import { Loading } from '@/components/Loading'
@@ -14,6 +14,7 @@ import cn from 'classnames'
 import { mainConfig } from '@/config/Main'
 import { ProjectsList } from '@/components/ProjectsList'
 import { getPlatformIcon } from '@/utils/platform'
+import { FooterLinks } from '@/components/FooterLinks'
 
 export const OsProjectPage: FC<Props> = ({ project }) => {
   const [isLoading, setIsLoading] = useState(true)
@@ -111,13 +112,9 @@ export const OsProjectPage: FC<Props> = ({ project }) => {
       <PageMeta title={`${project.title} - ${project.shortDescription}`} />
 
       <div className="os-project-page__head">
-        <img width={128} height={128} className="os-project-page__app-icon" src={project.appIcon} alt={`${project.title} icon`} />
+        <img width={96} height={96} className="os-project-page__app-icon" src={project.appIcon} alt={`${project.title} icon`} />
         <h1 className="os-project-page__title">{project.title}</h1>
-        <h2 className="os-project-page__description">
-          {project.shortDescription}
-          <br />
-          Developed by <Link className="os-project-page__author" href={project.authorUrl} text={project.authorName} />
-        </h2>
+        <h2 className="os-project-page__description">{project.shortDescription}</h2>
         {isLoading ? (
           <Loading />
         ) : (
@@ -155,7 +152,9 @@ export const OsProjectPage: FC<Props> = ({ project }) => {
           </div>
         )}
       </div>
+
       <Slider images={project.images} labels={project.images.map((_, i) => `${project.title} screenshot ${i + 1}`)} />
+
       {project.features && project.features.length > 0 && (
         <>
           <h2 className="os-project-page__tile-heading">Features</h2>
@@ -173,19 +172,28 @@ export const OsProjectPage: FC<Props> = ({ project }) => {
           </div>
         </>
       )}
+
       <h2 className="os-project-page__tile-heading">What's new</h2>
+
       {!isLoading && (
         <h3 className="os-project-page__release-name">
           <Link href={`https://github.com/${project.githubPath}/releases/latest`} text={`Release ${releaseData.version}`} />
           <span className="os-project-page__release-date">{` - ${releaseData.releaseDate}`}</span>
         </h3>
       )}
+
       {(isLoading || releaseData.releaseMd) && (
         <div className="os-project-page__tile">{isLoading ? <Loading /> : <MarkdownView markdown={releaseData.releaseMd} />}</div>
       )}
+
       <h2 className="os-project-page__tile-heading">Contributors</h2>
+
       <div className="os-project-page__tile">{isLoading ? <Loading /> : <Contributors contributors={contributors} />}</div>
+
+      {project.footerLinks && <FooterLinks groups={project.footerLinks} />}
+
       <h2 className="os-project-page__tile-heading">Check out our other awesome apps!</h2>
+
       <ProjectsList
         projects={mainConfig.osProjects
           .filter((p) => p.href !== project.href)

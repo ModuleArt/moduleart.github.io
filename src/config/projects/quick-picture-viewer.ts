@@ -11,8 +11,6 @@ export const Project_QuickPictureViewer: Project = {
   githubPath: 'ModuleArt/quick-picture-viewer',
   donateUrl: 'https://opencollective.com/moduleart/projects/quick-picture-viewer',
   downloads: [{ platform: Platform.win, fileExtension: FileExtension.exe, requirements: 'Windows 7+' }],
-  authorName: 'Eugene Volynko',
-  authorUrl: 'https://github.com/Beelink',
   features: [
     {
       icon: '/assets/images/icons/google-material-icons/ic:baseline-rocket-launch.svg',
@@ -55,6 +53,15 @@ export const Project_QuickPictureViewer: Project = {
     {
       icon: '/assets/images/icons/google-material-icons/ic:baseline-ondemand-video.svg',
       title: 'Slideshow',
+    },
+  ],
+  footerLinks: [
+    {
+      groupName: 'Developed by Eugene Volynko',
+      links: [
+        { text: 'GitHub', href: 'https://github.com/Beelink' },
+        { text: 'LinkedIn', href: 'https://www.linkedin.com/in/eugene-volynko' },
+      ],
     },
   ],
 }

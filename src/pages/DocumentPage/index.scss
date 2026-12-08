@@ -1,0 +1,46 @@
+.document-page {
+  &__title {
+    font-size: var(--font-size-mx);
+    margin: var(--size-xl) 0 var(--size-lg) 0;
+    font-weight: var(--font-weight-lg);
+    line-height: var(--font-size-mx2);
+    color: var(--color-primary);
+  }
+
+  &__block {
+    margin-top: var(--size-mx);
+  }
+
+  &__subtitle {
+    font-size: var(--font-size-lg);
+    margin: 0 0 var(--size-lg) 0;
+    color: var(--color-primary);
+  }
+
+  &__paragraph {
+    margin-bottom: var(--size-lg);
+
+    &:last-child {
+      margin-bottom: 0;
+    }
+  }
+
+  &__list {
+    margin-bottom: var(--size-lg);
+    padding-left: var(--size-lg);
+
+    &:last-child {
+      margin-bottom: 0;
+    }
+  }
+  &__list-item {
+    position: relative;
+
+    &::before {
+      content: '•';
+      position: absolute;
+      left: calc(var(--size-lg) * -1);
+      top: 0;
+    }
+  }
+}

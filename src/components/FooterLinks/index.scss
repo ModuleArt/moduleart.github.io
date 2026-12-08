@@ -1,0 +1,36 @@
+.footer-links {
+  display: flex;
+  gap: var(--size-xl);
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-self: stretch;
+  align-items: flex-end;
+  margin-top: var(--size-mx2);
+
+  &__group:last-child:nth-child(2) {
+    text-align: right;
+  }
+
+  &__list {
+    list-style: none;
+    display: flex;
+    gap: var(--size-lg);
+    justify-content: flex-start;
+  }
+
+  &__group:last-child:nth-child(2) &__list {
+    justify-content: flex-end;
+  }
+
+  @media (max-width: 768px) {
+    justify-content: center;
+
+    &__group {
+      text-align: center !important;
+    }
+
+    &__list {
+      justify-content: center !important;
+    }
+  }
+}
