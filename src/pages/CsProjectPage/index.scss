@@ -222,6 +222,8 @@
     padding: var(--size-xl);
 
     & > img {
+      animation: jumping-vertical 1s infinite;
+
       @keyframes jumping-vertical {
         0% {
           transform: translateX(0);
@@ -233,8 +235,6 @@
           transform: translateX(0);
         }
       }
-
-      animation: jumping-vertical 1s infinite;
     }
   }
 

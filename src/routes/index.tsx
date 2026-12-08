@@ -1,8 +1,8 @@
-import { Navigate } from 'react-router-dom'
 import type { RouteRecord } from 'vite-react-ssg'
 import { App } from '@/components/App'
 import { routeDictionary } from './dictionary'
 import { mainConfig } from '@/config/Main'
+import { Redirect } from '@/components/Redirect'
 
 // app layout pages
 import { HomePage } from '@/pages/HomePage'
@@ -39,7 +39,7 @@ export const routes: RouteRecord[] = [
       {
         id: '404',
         path: '*',
-        element: <Navigate to={routeDictionary.home()} />,
+        element: <Redirect to={routeDictionary.home()} />,
       },
     ],
   },

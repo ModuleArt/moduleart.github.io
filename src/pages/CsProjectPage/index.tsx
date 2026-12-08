@@ -8,7 +8,6 @@ export const CsProjectPage: FC<Props> = ({ project }) => {
   const authorName = 'Eugene Volynko'
   const authorUrl = 'https://www.linkedin.com/in/eugene-volynko-a98564193'
   const appIcon = '/assets/images/projects/plain-budget/icon.webp'
-  const title = 'PlainBudget'
   const iosUrl = 'https://apps.apple.com/app/id6742550265'
   // const androidUrl = ''
   const macosUrl = 'itms-apps:://apps.apple.com/app/id6742550265'
@@ -30,7 +29,7 @@ export const CsProjectPage: FC<Props> = ({ project }) => {
 
   return (
     <div className="cs-project-page">
-      <PageMeta title={`${title} - ${project.shortDescription}`} />
+      <PageMeta title={`${project.title} - ${project.shortDescription}`} />
 
       <div className="cs-project-page__head">
         <div className="cs-project-page__section-cols">
@@ -43,8 +42,8 @@ export const CsProjectPage: FC<Props> = ({ project }) => {
             </div>
           </div>
           <div className="cs-project-page__section-col">
-            <img width={96} height={96} className="cs-project-page__app-icon" src={appIcon} alt={title} />
-            <h1 className="cs-project-page__title">{title}</h1>
+            <img width={96} height={96} className="cs-project-page__app-icon" src={appIcon} alt={`${project.title} icon`} />
+            <h1 className="cs-project-page__title">{project.title}</h1>
             <h2 className="cs-project-page__description">
               {project.shortDescription}
               <br />
