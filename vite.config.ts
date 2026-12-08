@@ -3,7 +3,7 @@ import react from '@vitejs/plugin-react'
 import { resolve } from 'path'
 import sitemap from 'vite-plugin-sitemap'
 
-const dynamicRoutes = ['/about', '/quickpictureviewer', '/plaincolor', '/szcontext', '/quickcolorpicker']
+const dynamicRoutes = ['/about', '/plainbudget', '/plaincolor', '/quickpictureviewer', '/quickcolorpicker']
 
 export default defineConfig({
   plugins: [

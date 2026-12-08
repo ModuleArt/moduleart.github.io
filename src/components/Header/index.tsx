@@ -1,7 +1,6 @@
 import { FC } from 'react'
 import { useLocation } from 'react-router-dom'
 import { Link as RouterLink } from 'react-router-dom'
-import { mainConfig } from '@/config/Main'
 import { Link } from '@/components/Link'
 import './index.scss'
 
@@ -12,11 +11,11 @@ export const Header: FC = () => {
     <header className="header">
       {location.pathname === '/' ? (
         <div className="header__logo">
-          <h1>{mainConfig.title}</h1>
+          <img width={256} className="header__logo-image" src="/assets/images/moduleart.webp" alt="ModuleArt" />
         </div>
       ) : (
         <RouterLink to="/" className="header__logo header__logo--clickable">
-          <span>{mainConfig.title}</span>
+          <img width={256} className="header__logo-image" src="/assets/images/moduleart.webp" alt="ModuleArt" />
         </RouterLink>
       )}
       <ul className="header__links">

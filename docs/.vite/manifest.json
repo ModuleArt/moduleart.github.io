@@ -1,14 +1,13 @@
 {
   "index.html": {
-    "file": "assets/app-BDDRLaOZ.js",
+    "file": "assets/app-DjGqxndU.js",
     "name": "app",
     "src": "index.html",
     "isEntry": true,
     "css": [
-      "assets/app-BZyyPUVI.css"
+      "assets/app-WpTH39Rd.css"
     ],
     "assets": [
-      "assets/Pacifico-Dla-xvIJ.ttf",
       "assets/Inter-Regular-B3vv58xm.ttf",
       "assets/Inter-Bold-DzTqCIlM.ttf"
     ]
@@ -20,9 +19,5 @@
   "src/assets/fonts/Inter/Inter-Regular.ttf": {
     "file": "assets/Inter-Regular-B3vv58xm.ttf",
     "src": "src/assets/fonts/Inter/Inter-Regular.ttf"
-  },
-  "src/assets/fonts/Pacifico/Pacifico.ttf": {
-    "file": "assets/Pacifico-Dla-xvIJ.ttf",
-    "src": "src/assets/fonts/Pacifico/Pacifico.ttf"
   }
 }

@@ -2,11 +2,10 @@ import { FC } from 'react'
 import { Props } from './Props'
 import { ProjectCard } from '@/components/ProjectCard'
 import './index.scss'
-import cn from 'classnames'
 
-export const ProjectsList: FC<Props> = ({ projects, size = 'large' }) => {
+export const ProjectsList: FC<Props> = ({ projects }) => {
   return (
-    <div className={cn('projects-list', { 'projects-list--small': size === 'small' })}>
+    <div className="projects-list">
       {projects.map((project, index) => {
         return (
           <ProjectCard
@@ -15,9 +14,8 @@ export const ProjectsList: FC<Props> = ({ projects, size = 'large' }) => {
             title={project.title}
             description={project.description}
             href={project.href}
-            image={project.image}
+            icon={project.icon}
             platforms={project.platforms}
-            size={size}
           />
         )
       })}

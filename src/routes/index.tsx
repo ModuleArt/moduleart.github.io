@@ -7,8 +7,8 @@ import { mainConfig } from '@/config/Main'
 // app layout pages
 import { HomePage } from '@/pages/HomePage'
 import { AboutPage } from '@/pages/AboutPage'
-import { ProjectPage } from '@/pages/ProjectPage'
-import { PlainBudgetPage } from '@/pages/PlainBudgetPage'
+import { OsProjectPage } from '@/pages/OsProjectPage'
+import { CsProjectPage } from '@/pages/CsProjectPage'
 
 export const routes: RouteRecord[] = [
   {
@@ -26,15 +26,15 @@ export const routes: RouteRecord[] = [
         path: routeDictionary.about(),
         element: <AboutPage />,
       },
-      {
-        id: 'PlainBudgetPage',
-        path: routeDictionary.plainbudget(),
-        element: <PlainBudgetPage />,
-      },
-      ...mainConfig.projects.map((project) => ({
-        id: `ProjectPage--${project.href}`,
+      ...mainConfig.csProjects.map((project) => ({
+        id: `CsProjectPage--${project.href}`,
         path: routeDictionary.project(project.href),
-        element: <ProjectPage project={project} />,
+        element: <CsProjectPage project={project} />,
+      })),
+      ...mainConfig.osProjects.map((project) => ({
+        id: `OsProjectPage--${project.href}`,
+        path: routeDictionary.project(project.href),
+        element: <OsProjectPage project={project} />,
       })),
       {
         id: '404',

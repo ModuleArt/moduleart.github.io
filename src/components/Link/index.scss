@@ -9,6 +9,12 @@
     display: block;
   }
 
+  &--button {
+    border: none;
+    background: none;
+    cursor: pointer;
+  }
+
   &::before {
     content: '';
     position: absolute;

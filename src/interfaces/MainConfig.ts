@@ -4,5 +4,6 @@ export interface MainConfig {
   url: string
   title: string
   description: string
-  projects: Project[]
+  osProjects: Project[]
+  csProjects: Project[]
 }

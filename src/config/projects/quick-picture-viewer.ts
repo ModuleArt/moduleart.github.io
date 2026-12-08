@@ -5,8 +5,6 @@ import { FileExtension } from '@/enums/FileExtension'
 export const Project_QuickPictureViewer: Project = {
   title: 'Quick Picture Viewer',
   shortDescription: 'Lightweight, versatile desktop image viewer for Windows',
-  longDescription:
-    'Small and fast but still have a bunch of features. 20+ formats supported. Works great with GIF, SVG, PNG, WEBP, ICO, BMP, DDS, TGA, CR2 etc.',
   href: '/quickpictureviewer',
   appIcon: '/assets/images/projects/quick-picture-viewer/icon.webp',
   images: ['/assets/images/projects/quick-picture-viewer/1.webp', '/assets/images/projects/quick-picture-viewer/2.webp'],

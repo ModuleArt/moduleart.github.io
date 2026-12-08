@@ -1,73 +1,71 @@
 .project-card {
   &__title {
-    text-align: center;
     font-size: var(--font-size-lg);
-  }
-
-  &--small &__title {
-    font-size: var(--font-size-md);
   }
 
   &__description {
     font-size: var(--font-size-sm);
-    text-align: center;
     font-weight: var(--font-weight-md);
-    color: var(--color-secondary);
+    color: var(--color-text);
     margin-top: var(--size-sm);
   }
 
   &__title-text {
     font-weight: var(--font-weight-lg);
+    color: var(--color-primary);
   }
 
   &__title-platform {
-    color: var(--color-secondary);
+    color: var(--color-text);
     font-weight: var(--font-weight-sm);
   }
 
   &__tile {
-    display: block;
+    display: flex;
     overflow: hidden;
     background: var(--color-substrate);
     border-radius: var(--size-lg);
-    height: 320px;
-    padding: calc(var(--size-mx) + var(--size-xl)) var(--size-mx) 0;
-    text-align: center;
     margin-top: var(--size-lg);
+    justify-content: center;
+    align-items: center;
+    aspect-ratio: 1;
+    position: relative;
   }
 
-  &--small &__tile {
-    padding: calc(var(--size-xl) + var(--size-lg)) var(--size-xl) 0;
-    height: 200px;
+  &__bg {
+    position: absolute;
+    left: 0;
+    top: 0;
+    height: 100%;
+    width: 100%;
+    filter: blur(var(--size-mx2));
   }
 
-  &__image {
-    max-width: 100%;
-    transition: filter var(--duration-t), transform var(--duration-t);
+  &__icon {
+    width: 192px;
+    height: 192px;
+    object-fit: contain;
+    transition:
+      filter var(--duration-t),
+      transform var(--duration-t);
     filter: var(--shadow-lg);
   }
 
-  &--clickable &__tile:hover &__image {
-    transform: translateY(calc(var(--size-xl) * -1));
+  &__tile:hover &__icon {
+    transform: scale(1.1);
     filter: var(--shadow-xl);
   }
 
   @media (max-width: 768px) {
     &__tile {
-      padding: calc(var(--size-xl) + var(--size-lg)) var(--size-xl) 0;
-      height: 200px;
-    }
-
-    &--clickable &__tile:hover &__image {
-      transform: none;
-      filter: none;
+      padding: var(--size-mx) 0;
+      aspect-ratio: initial;
     }
   }
 
   @media (max-width: 420px) {
     &__tile {
-      padding: calc(var(--size-lg) + var(--size-md)) var(--size-lg) 0 !important;
-      height: 160px !important;
+      padding: var(--size-xl) 0;
     }
   }
 }

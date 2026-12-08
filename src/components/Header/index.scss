@@ -7,35 +7,33 @@
     color: var(--color-primary);
     text-decoration: none;
     display: inline-block;
+    position: relative;
+    padding: var(--size-lg) 0 var(--size-sm) 0;
 
-    h1,
-    span {
-      font: var(--size-xl) / 1.5 Pacifico;
-      display: block;
+    img {
       transition: transform var(--duration-t);
-      transform: translateX(19px);
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      pointer-events: none;
+    }
 
-      &::after {
-        content: '❤';
-        border-radius: var(--size-xs);
-        opacity: 0;
-        transition: opacity var(--duration-t);
-        margin-left: var(--size-md);
-      }
+    &::before {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: var(--size-xs);
+      border-radius: 1px;
+      background: var(--color-primary);
+      opacity: 0;
+      transition: opacity var(--duration-t);
     }
 
     &--clickable:hover {
-      h1,
-      span {
-        transform: translateX(0);
+      img {
+        transform: translateY(calc(var(--size-xs) * -1));
+      }
 
-        &::after {
-          opacity: 1;
-        }
+      &::before {
+        opacity: 1;
       }
     }
   }
@@ -44,7 +42,7 @@
     list-style: none;
     display: flex;
     justify-content: center;
-    margin-top: var(--size-md);
+    margin-top: var(--size-lg);
   }
 
   &__link {

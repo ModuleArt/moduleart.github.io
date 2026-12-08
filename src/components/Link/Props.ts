@@ -1,7 +1,7 @@
 export interface Props {
   className?: string
   text: string
-  href: string
+  href?: string
   internal?: boolean
-  secondary?: boolean
+  onClick?: () => void
 }

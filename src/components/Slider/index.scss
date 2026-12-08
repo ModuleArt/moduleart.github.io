@@ -71,7 +71,9 @@
         border-radius: 50%;
         background: var(--color-bg);
         opacity: 0;
-        transition: opacity var(--duration-t), transform var(--duration-t);
+        transition:
+          opacity var(--duration-t),
+          transform var(--duration-t);
         top: calc(100% - var(--size-lg));
         pointer-events: none;
         filter: var(--shadow-lg);
@@ -92,7 +94,7 @@
 
         img.slider__image {
           outline-offset: -1px;
-          outline: 2px solid var(--color-primary);
+          outline: 2px solid var(--color-text);
           filter: var(--shadow-xl);
         }
       }
