@@ -185,7 +185,7 @@ export const CsProjectPage: FC<Props> = ({ project }) => {
             <div className="cs-project-page__phone-holder">
               <img className="cs-project-page__phone" src="/assets/images/iphone.png" alt="" />
               <div className="cs-project-page__screenshot">
-                <img src="/assets/images/projects/plain-budget/mobile-light.webp" alt="Light Theme" />
+                <img src="/assets/images/projects/plain-budget/mobile-light-theme.webp" alt="Light Theme" />
               </div>
             </div>
           </div>
