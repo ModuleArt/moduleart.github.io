@@ -76,90 +76,6 @@ export const Project_PlainBudget: Project = {
         },
       ],
     },
-    {
-      name: 'Terms of Use',
-      href: '/terms-of-use',
-      lastUpdated: 'December 8, 2026',
-      developer: 'Yevhenii Volynko',
-      body: [
-        {
-          header: [
-            'By downloading, accessing, or using PlainBudget (the "App"), you agree to these Terms of Use ("Terms"). If you do not agree, do not use the App.',
-          ],
-        },
-        {
-          title: '1. Eligibility & Account Registration',
-          list: [
-            'You must be at least 16 years old (or the minimum age of digital consent in your jurisdiction) to use the App.',
-            'An account is required to use the App via Sign in with Apple or Google Sign-In. You are responsible for maintaining the security of your device and sign-in credentials.',
-          ],
-        },
-        {
-          title: '2. License & Acceptable Use',
-          header: [
-            'We grant you a personal, non-exclusive, non-transferable, revocable license to use the App for personal expense tracking. You agree not to:',
-          ],
-          list: [
-            'Reverse engineer, decompile, modify, or attempt to extract the source code of the App.',
-            'Use the App for any unlawful purpose or interfere with its servers, cloud infrastructure, or security mechanisms.',
-            'Misuse export, import, or sync features to introduce malicious code or overload our systems.',
-          ],
-        },
-        {
-          title: '3. Subscriptions & In-App Purchases',
-          list: [
-            'PlainBudget offers free features alongside optional paid subscriptions and/or one-time lifetime upgrades (such as Pro Monthly, Pro Annual, or Pro Lifetime) billed through the Apple App Store.',
-            'Auto-Renewal: Subscriptions automatically renew unless canceled at least 24 hours before the end of the current billing period in your Apple ID settings.',
-            'Refunds: All payments and refund requests are handled directly by Apple under their respective store policies.',
-          ],
-        },
-        {
-          title: '4. User Content & Backups',
-          list: [
-            'You retain ownership of all financial entries, notes, categories, and files ("User Content") you enter or import into the App.',
-            'While we use cloud sync to help keep your records available across sessions, you are responsible for maintaining your own backups (such as exporting your data) for critical financial records.',
-          ],
-        },
-        {
-          title: '5. No Financial, Tax, or Legal Advice',
-          header: [
-            'PlainBudget is a personal organization and calculation tool only. Nothing in the App constitutes financial, accounting, tax, investment, or legal advice. Always verify calculations and consult a qualified professional before making financial or tax decisions.',
-          ],
-        },
-        {
-          title: '6. Intellectual Property',
-          header: [
-            'All App software, UI design, graphics, branding, and custom components (excluding your User Content and open-source libraries governed by their respective licenses) are owned by Yevhenii Volynko and protected by applicable intellectual property laws.',
-          ],
-        },
-        {
-          title: '7. Termination',
-          header: [
-            'You may stop using the App and delete your account at any time [via in-app settings or] by contacting module.art.team@gmail.com. We reserve the right to suspend or terminate access if you violate these Terms.',
-          ],
-        },
-        {
-          title: '8. Disclaimers & Limitation of Liability',
-          list: [
-            'The App is provided "AS IS" and "AS AVAILABLE" without warranties of any kind, express or implied, including uninterrupted availability, error-free calculations, or data accuracy.',
-            'To the maximum extent permitted by law, Yevhenii Volynko shall not be liable for any indirect, incidental, consequential, or data-loss damages arising from your use of the App, or for any total liability exceeding the amount you paid for the App in the 12 months preceding the claim.',
-          ],
-        },
-        {
-          title: '9. Apple App Store Terms',
-          header: [
-            'If you downloaded the App from the Apple App Store, you acknowledge that these Terms are between you and Yevhenii Volynko, not Apple. Apple has no obligation to furnish maintenance or support, and Apple and its subsidiaries are third-party beneficiaries of these Terms with the right to enforce them against you.',
-          ],
-        },
-        {
-          title: '10. Governing Law',
-          header: ['These Terms are governed by the laws of Ukraine, without regard to conflict-of-law principles.'],
-        },
-        {
-          header: ['We may update these Terms from time to time; continued use of the App after updates constitutes acceptance of the revised Terms.'],
-        },
-      ],
-    },
   ],
   footerLinks: [
     {
@@ -172,8 +88,8 @@ export const Project_PlainBudget: Project = {
     {
       groupName: 'PlainBudget',
       links: [
-        { text: 'Privacy policy', href: '/plainbudget/privacy-policy', internal: true },
-        { text: 'Terms of Use', href: '/plainbudget/terms-of-use', internal: true },
+        { text: 'Terms of Use', href: 'https://www.apple.com/legal/internet-services/itunes/dev/stdeula' },
+        { text: 'Privacy Policy', href: '/plainbudget/privacy-policy', internal: true },
       ],
     },
   ],
