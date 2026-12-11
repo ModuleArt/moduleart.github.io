@@ -3,6 +3,10 @@
     text-align: center;
   }
 
+  &__app-icon {
+    user-select: none;
+  }
+
   &__title {
     font-size: var(--font-size-mx);
     margin: var(--size-xl) 0 var(--size-lg) 0;
@@ -145,6 +149,7 @@
     margin-top: var(--size-xl);
     flex: 1;
     object-fit: contain;
+    user-select: none;
   }
 
   @media (max-width: 768px) {

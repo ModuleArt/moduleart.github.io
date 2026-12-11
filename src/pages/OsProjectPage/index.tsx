@@ -15,19 +15,31 @@ import { mainConfig } from '@/config/Main'
 import { ProjectsList } from '@/components/ProjectsList'
 import { getPlatformIcon } from '@/utils/platform'
 import { FooterLinks } from '@/components/FooterLinks'
+import { cacheify } from '@/utils/cacheify'
 
 export const OsProjectPage: FC<Props> = ({ project }) => {
-  const [isLoading, setIsLoading] = useState(true)
-  const [projectData, setProjectData] = useState({
-    stars: '',
-    openedIssues: '',
-  })
-  const [releaseData, setReleaseData] = useState({
+  const [isLatestReleaseLoading, setIsLatestReleaseLoading] = useState(true)
+  const [latestRelease, setLatestRelease] = useState<{
+    version: string
+    releaseMd: string
+    releaseDate: string
+    tagName: string
+    assets: DownloadAsset[]
+  }>({
     version: '',
     releaseMd: '',
     releaseDate: '',
     tagName: '',
+    assets: [],
   })
+
+  const [isProjectDataLoading, setIsProjectDataLoading] = useState(true)
+  const [projectData, setProjectData] = useState<{ stars: string; openedIssues: string }>({
+    stars: '',
+    openedIssues: '',
+  })
+
+  const [isContributorsLoading, setIsContributorsLoading] = useState(true)
   const [contributors, setContributors] = useState<
     {
       login: string
@@ -35,75 +47,96 @@ export const OsProjectPage: FC<Props> = ({ project }) => {
       avatarUrl: string
     }[]
   >([])
-  const [assets, setAssets] = useState<DownloadAsset[]>([])
 
   useEffect(() => {
-    setIsLoading(true)
-
-    Promise.all([
-      apiClient
-        .get<{
+    cacheify(
+      `GITHUB_LATEST_RELEASE:${project.href}`,
+      async () => {
+        const { data } = await apiClient.get<{
           tag_name: string
           assets: { size: number; browser_download_url: string }[]
           body: string
           published_at: string
         }>(`/repos/${project.githubPath}/releases/latest`)
-        .then(({ data }) => {
-          const releaseData = {
-            version: data.tag_name,
-            releaseMd: data.body,
-            releaseDate: new Date(data.published_at).toLocaleDateString('en-US', {
-              day: '2-digit',
-              month: '2-digit',
-              year: 'numeric',
-            }),
-            tagName: data.tag_name,
-          }
-
-          if (releaseData.version[0] !== 'v') {
-            releaseData.version = `v${releaseData.version}`
-          }
-
-          setReleaseData(releaseData)
-
-          const assets: DownloadAsset[] = data.assets
-            .map((asset) => {
-              const assetNameSplitted = asset.browser_download_url.split('.')
-              const assetExt = assetNameSplitted.length ? assetNameSplitted.pop() : undefined
-
-              if (assetExt) {
-                const download = project.downloads.find((download) => download.fileExtension === assetExt)
-
-                if (download) {
-                  return { size: formatBytes(asset.size), downloadUrl: asset.browser_download_url, download }
-                }
-              }
-
-              return null
-            })
-            .filter((a) => a !== null)
-
-          setAssets(assets)
+        return data
+      },
+      {
+        ttlMs: 60 * 60 * 1000, // 1 hour
+      },
+    ).then((data) => {
+      const releaseData = {
+        version: data.tag_name,
+        releaseMd: data.body,
+        releaseDate: new Date(data.published_at).toLocaleDateString('en-US', {
+          day: '2-digit',
+          month: '2-digit',
+          year: 'numeric',
         }),
-      apiClient.get<{ stargazers_count: string; open_issues_count: string }>(`/repos/${project.githubPath}`).then(({ data }) => {
-        setProjectData({
-          stars: data.stargazers_count,
-          openedIssues: data.open_issues_count,
-        })
-      }),
-      apiClient.get<{ login: string; html_url: string; avatar_url: string }[]>(`/repos/${project.githubPath}/contributors`).then(({ data }) => {
-        setContributors(
-          data.map((c) => {
-            return {
-              login: c.login,
-              profileUrl: c.html_url,
-              avatarUrl: c.avatar_url,
+        tagName: data.tag_name,
+        assets: data.assets
+          .map((asset) => {
+            const assetNameSplitted = asset.browser_download_url.split('.')
+            const assetExt = assetNameSplitted.length ? assetNameSplitted.pop() : undefined
+
+            if (assetExt) {
+              const download = project.downloads.find((download) => download.fileExtension === assetExt)
+
+              if (download) {
+                return { size: formatBytes(asset.size), downloadUrl: asset.browser_download_url, download }
+              }
             }
-          }),
-        )
-      }),
-    ]).then(() => {
-      setIsLoading(false)
+
+            return null
+          })
+          .filter((a) => a !== null),
+      }
+
+      if (releaseData.version[0] !== 'v') {
+        releaseData.version = `v${releaseData.version}`
+      }
+
+      setLatestRelease(releaseData)
+      setIsLatestReleaseLoading(false)
+    })
+
+    cacheify(
+      `GITHUB_REPO_DATA:${project.href}`,
+      async () => {
+        const { data } = await apiClient.get<{ stargazers_count: string; open_issues_count: string }>(`/repos/${project.githubPath}`)
+        return data
+      },
+      {
+        ttlMs: 24 * 60 * 60 * 1000, // 1 day
+      },
+    ).then((data) => {
+      setProjectData({
+        stars: data.stargazers_count,
+        openedIssues: data.open_issues_count,
+      })
+      setIsProjectDataLoading(false)
+    })
+
+    cacheify(
+      `GITHUB_CONTRIBUTORS:${project.href}`,
+      async () => {
+        const { data } = await apiClient.get<{ login: string; html_url: string; avatar_url: string }[]>(`/repos/${project.githubPath}/contributors`)
+        return data
+      },
+      {
+        ttlMs: 24 * 60 * 60 * 1000, // 1 day
+      },
+    ).then((data) => {
+      setContributors(
+        data.map((c) => {
+          return {
+            isLoading: false,
+            login: c.login,
+            profileUrl: c.html_url,
+            avatarUrl: c.avatar_url,
+          }
+        }),
+      )
+      setIsContributorsLoading(false)
     })
   }, [project])
 
@@ -115,16 +148,16 @@ export const OsProjectPage: FC<Props> = ({ project }) => {
         <img width={96} height={96} className="os-project-page__app-icon" src={project.appIcon} alt={`${project.title} icon`} />
         <h1 className="os-project-page__title">{project.title}</h1>
         <h2 className="os-project-page__description">{project.shortDescription}</h2>
-        {isLoading ? (
+        {isLatestReleaseLoading || isProjectDataLoading ? (
           <Loading />
         ) : (
           <div className="os-project-page__buttons">
-            {assets.map((asset) => (
+            {latestRelease.assets.map((asset) => (
               <div className="os-project-page__button-holder" key={asset.download.fileExtension}>
                 <a className="os-project-page__button os-project-page__button--primary" href={asset.downloadUrl}>
                   <img width={24} height={24} src={getPlatformIcon(asset.download.platform)} alt="Download" />
                   <span className="os-project-page__button-text">Download</span>
-                  <span className="os-project-page__button-version">{releaseData.version}</span>
+                  <span className="os-project-page__button-version">{latestRelease.version}</span>
                 </a>
                 <span className="os-project-page__button-label">
                   {asset.download.requirements}, {asset.download.fileExtension}, {asset.size}
@@ -175,20 +208,20 @@ export const OsProjectPage: FC<Props> = ({ project }) => {
 
       <h2 className="os-project-page__tile-heading">What's new</h2>
 
-      {!isLoading && (
+      {!isLatestReleaseLoading && (
         <h3 className="os-project-page__release-name">
-          <Link href={`https://github.com/${project.githubPath}/releases/latest`} text={`Release ${releaseData.version}`} />
-          <span className="os-project-page__release-date">{` - ${releaseData.releaseDate}`}</span>
+          <Link href={`https://github.com/${project.githubPath}/releases/latest`} text={`Release ${latestRelease.version}`} />
+          <span className="os-project-page__release-date">{` - ${latestRelease.releaseDate}`}</span>
         </h3>
       )}
 
-      {(isLoading || releaseData.releaseMd) && (
-        <div className="os-project-page__tile">{isLoading ? <Loading /> : <MarkdownView markdown={releaseData.releaseMd} />}</div>
+      {(isLatestReleaseLoading || latestRelease.releaseMd) && (
+        <div className="os-project-page__tile">{isLatestReleaseLoading ? <Loading /> : <MarkdownView markdown={latestRelease.releaseMd} />}</div>
       )}
 
       <h2 className="os-project-page__tile-heading">Contributors</h2>
 
-      <div className="os-project-page__tile">{isLoading ? <Loading /> : <Contributors contributors={contributors} />}</div>
+      <div className="os-project-page__tile">{isContributorsLoading ? <Loading /> : <Contributors contributors={contributors} />}</div>
 
       {project.footerLinks && <FooterLinks groups={project.footerLinks} />}
 

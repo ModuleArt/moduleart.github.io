@@ -2,6 +2,7 @@
   background: var(--color-substrate);
   border-radius: var(--size-lg);
   position: relative;
+  user-select: none;
 
   &__slide {
     padding: var(--size-mx);

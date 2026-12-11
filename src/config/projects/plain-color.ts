@@ -4,7 +4,7 @@ import { FileExtension } from '@/enums/FileExtension'
 
 export const Project_PlainColor: Project = {
   title: 'PlainColor',
-  shortDescription: 'Lightweight, versatile, cross-platform color picker app.',
+  shortDescription: 'Lightweight, versatile, stylish color picker app for macOS.',
   href: '/plaincolor',
   appIcon: '/assets/images/projects/plain-color/icon.webp',
   images: ['/assets/images/projects/plain-color/1.webp'],

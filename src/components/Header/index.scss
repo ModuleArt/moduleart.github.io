@@ -9,6 +9,7 @@
     display: inline-block;
     position: relative;
     padding: var(--size-lg) 0 var(--size-sm) 0;
+    user-select: none;
 
     img {
       transition: transform var(--duration-t);
