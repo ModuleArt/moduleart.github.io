@@ -142,7 +142,7 @@ export const OsProjectPage: FC<Props> = ({ project }) => {
 
   return (
     <div className="os-project-page">
-      <PageMeta title={`${project.title} - ${project.shortDescription}`} />
+      <PageMeta title={`${project.title} - ${project.shortDescription}`} favicon={project.favicon} image={project.appIcon} />
 
       <div className="os-project-page__head">
         <img width={96} height={96} className="os-project-page__app-icon" src={project.appIcon} alt={`${project.title} icon`} />

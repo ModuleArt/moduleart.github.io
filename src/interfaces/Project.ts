@@ -8,6 +8,7 @@ export interface Project {
   shortDescription: string
   href: string
   appIcon: string
+  favicon?: { light: string; dark: string }
   images: string[]
   githubPath: string
   donateUrl?: string

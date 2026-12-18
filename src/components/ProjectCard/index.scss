@@ -39,10 +39,12 @@
     top: 0;
     height: 100%;
     width: 100%;
-    filter: blur(var(--size-mx2));
+    filter: blur(var(--size-mx));
+    will-change: filter;
   }
 
   &__icon {
+    z-index: 1;
     width: 192px;
     height: 192px;
     object-fit: contain;

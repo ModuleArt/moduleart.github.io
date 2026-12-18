@@ -1,4 +1,3 @@
-// import { envConfig } from '@/config/Env'
 import axios from 'axios'
 
 const apiClient = axios.create({
@@ -6,7 +5,6 @@ const apiClient = axios.create({
   timeout: 20000,
   headers: {
     'Content-Type': 'application/json',
-    // Authorization: envConfig.githubToken ? `Bearer ${envConfig.githubToken}` : undefined,
   },
 })
 

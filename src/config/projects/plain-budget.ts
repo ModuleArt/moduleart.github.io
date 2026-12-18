@@ -7,11 +7,15 @@ export const Project_PlainBudget: Project = {
   shortDescription: 'Track your expenses and income. A simple app that helps you keep an eye on your finances.',
   href: '/plainbudget',
   appIcon: '/assets/images/projects/plain-budget/icon.webp',
+  favicon: {
+    light: '/assets/images/projects/plain-budget/favicon.png',
+    dark: '/assets/images/projects/plain-budget/favicon.png',
+  },
   images: ['/assets/images/projects/plain-budget/main.webp'],
   githubPath: 'ModuleArt/plain-budget',
   downloads: [
     { platform: Platform.ios, fileExtension: FileExtension.dmg, requirements: 'iOS 16.4+' },
-    { platform: Platform.mac, fileExtension: FileExtension.dmg, requirements: 'macOS 11+' },
+    { platform: Platform.mac, fileExtension: FileExtension.dmg, requirements: 'macOS 12.0+' },
   ],
   documents: [
     {

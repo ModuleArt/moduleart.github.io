@@ -6,7 +6,6 @@ import { Props } from './Props'
 import { FooterLinks } from '@/components/FooterLinks'
 
 export const CsProjectPage: FC<Props> = ({ project }) => {
-  const appIcon = '/assets/images/projects/plain-budget/icon.webp'
   const iosUrl = 'https://apps.apple.com/app/id6742550265'
   const androidUrl = ''
   const macosUrl = 'itms-apps:://apps.apple.com/app/id6742550265'
@@ -28,7 +27,7 @@ export const CsProjectPage: FC<Props> = ({ project }) => {
 
   return (
     <div className="cs-project-page">
-      <PageMeta title={`${project.title} - ${project.shortDescription}`} />
+      <PageMeta title={`${project.title} - ${project.shortDescription}`} favicon={project.favicon} image={project.appIcon} />
 
       <div className="cs-project-page__head">
         <div className="cs-project-page__section-cols">
@@ -36,12 +35,12 @@ export const CsProjectPage: FC<Props> = ({ project }) => {
             <div className="cs-project-page__phone-holder">
               <img className="cs-project-page__phone" src="/assets/images/iphone.png" alt="" />
               <div className="cs-project-page__screenshot">
-                <img src="/assets/images/projects/plain-budget/mobile-home.webp" alt="Home" />
+                <img src="/assets/images/projects/plain-budget/screenshots/mobile-home.webp" alt="Home" />
               </div>
             </div>
           </div>
           <div className="cs-project-page__section-col">
-            <img width={96} height={96} className="cs-project-page__app-icon" src={appIcon} alt={`${project.title} icon`} />
+            <img width={96} height={96} className="cs-project-page__app-icon" src={project.appIcon} alt={`${project.title} icon`} />
             <h1 className="cs-project-page__title">{project.title}</h1>
             <h2 className="cs-project-page__description">{project.shortDescription}</h2>
             <div className="cs-project-page__buttons">
@@ -106,7 +105,7 @@ export const CsProjectPage: FC<Props> = ({ project }) => {
             <div className="cs-project-page__phone-holder">
               <img className="cs-project-page__phone" src="/assets/images/iphone.png" alt="" />
               <div className="cs-project-page__screenshot">
-                <img src="/assets/images/projects/plain-budget/mobile-accounts.webp" alt="Accounts" />
+                <img src="/assets/images/projects/plain-budget/screenshots/mobile-accounts.webp" alt="Accounts" />
               </div>
             </div>
           </div>
@@ -119,7 +118,7 @@ export const CsProjectPage: FC<Props> = ({ project }) => {
             <div className="cs-project-page__phone-holder">
               <img className="cs-project-page__phone" src="/assets/images/iphone.png" alt="" />
               <div className="cs-project-page__screenshot">
-                <img src="/assets/images/projects/plain-budget/mobile-add-expense.webp" alt="Add expense" />
+                <img src="/assets/images/projects/plain-budget/screenshots/mobile-add-expense.webp" alt="Add expense" />
               </div>
             </div>
           </div>
@@ -148,7 +147,7 @@ export const CsProjectPage: FC<Props> = ({ project }) => {
             <div className="cs-project-page__phone-holder">
               <img className="cs-project-page__phone" src="/assets/images/iphone.png" alt="" />
               <div className="cs-project-page__screenshot">
-                <img src="/assets/images/projects/plain-budget/mobile-debts.webp" alt="Debts" />
+                <img src="/assets/images/projects/plain-budget/screenshots/mobile-debts.webp" alt="Debts" />
               </div>
             </div>
           </div>
@@ -160,7 +159,7 @@ export const CsProjectPage: FC<Props> = ({ project }) => {
             <div className="cs-project-page__phone-holder">
               <img className="cs-project-page__phone" src="/assets/images/iphone.png" alt="" />
               <div className="cs-project-page__screenshot">
-                <img src="/assets/images/projects/plain-budget/mobile-security.webp" alt="Security" />
+                <img src="/assets/images/projects/plain-budget/screenshots/mobile-security.webp" alt="Security" />
               </div>
             </div>
           </div>
@@ -175,7 +174,7 @@ export const CsProjectPage: FC<Props> = ({ project }) => {
             <div className="cs-project-page__phone-holder">
               <img className="cs-project-page__phone" src="/assets/images/iphone.png" alt="" />
               <div className="cs-project-page__screenshot">
-                <img src="/assets/images/projects/plain-budget/mobile-reminders.webp" alt="Reminders" />
+                <img src="/assets/images/projects/plain-budget/screenshots/mobile-reminders.webp" alt="Reminders" />
               </div>
             </div>
           </div>
@@ -185,7 +184,7 @@ export const CsProjectPage: FC<Props> = ({ project }) => {
             <div className="cs-project-page__phone-holder">
               <img className="cs-project-page__phone" src="/assets/images/iphone.png" alt="" />
               <div className="cs-project-page__screenshot">
-                <img src="/assets/images/projects/plain-budget/mobile-light-theme.webp" alt="Light Theme" />
+                <img src="/assets/images/projects/plain-budget/screenshots/mobile-light-theme.webp" alt="Light Theme" />
               </div>
             </div>
           </div>
@@ -197,7 +196,11 @@ export const CsProjectPage: FC<Props> = ({ project }) => {
           <div className="cs-project-page__section-col">
             <h2 className="cs-project-page__title">PlainBudget Desktop</h2>
             <h3 className="cs-project-page__subtitle">Available everywhere</h3>
-            <img className="cs-project-page__screenshot-desktop" src="/assets/images/projects/plain-budget/desktop-home.webp" alt="PlainBudget Desktop" />
+            <img
+              className="cs-project-page__screenshot-desktop"
+              src="/assets/images/projects/plain-budget/screenshots/desktop-home.webp"
+              alt="PlainBudget Desktop"
+            />
           </div>
         </div>
       </div>
