@@ -5,8 +5,8 @@ export interface LegalDocument {
   developer: string
   body: {
     title?: string
-    header?: string[]
+    header?: { title?: string; body: string }[]
     list?: string[]
-    footer?: string[]
+    footer?: { title?: string; body: string }[]
   }[]
 }

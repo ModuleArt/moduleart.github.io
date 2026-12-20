@@ -20,10 +20,10 @@ export const Header: FC = () => {
       )}
       <ul className="header__links">
         <li>
-          <Link text="PlainBudget" href="/plainbudget" internal />
+          <Link text="GitHub" href="https://github.com/ModuleArt" />
         </li>
         <li>
-          <Link text="GitHub" href="https://github.com/ModuleArt" />
+          <Link text="Discord" href="https://discord.gg/rJ7u2uPbY6" />
         </li>
         <li>
           <Link text="About" href="/about" internal />

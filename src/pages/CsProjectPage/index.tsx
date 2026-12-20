@@ -7,7 +7,7 @@ import { FooterLinks } from '@/components/FooterLinks'
 
 export const CsProjectPage: FC<Props> = ({ project }) => {
   const iosUrl = 'https://apps.apple.com/app/id6742550265'
-  const androidUrl = ''
+  const androidUrl = 'https://play.google.com/store/apps/details?id=art.module.plainbudget'
   const macosUrl = 'itms-apps:://apps.apple.com/app/id6742550265'
   const windowsUrl = ''
 
@@ -53,12 +53,12 @@ export const CsProjectPage: FC<Props> = ({ project }) => {
                   </div>
                 </a>
               </div>
-              <div className="cs-project-page__button-holder cs-project-page__button-holder--disabled">
-                <a className="cs-project-page__button" href={androidUrl}>
+              <div className="cs-project-page__button-holder">
+                <a className="cs-project-page__button" href={androidUrl} target="_blank">
                   <img width={32} height={32} src="/assets/images/icons/google-material-icons/ic:baseline-android.svg" alt="Android" />
                   <div className="cs-project-page__button-text">
-                    <div className="cs-project-page__button-text-prefix">Get Android app</div>
-                    <div className="cs-project-page__button-text-postfix">Soon</div>
+                    <div className="cs-project-page__button-text-prefix">Get Android app on</div>
+                    <div className="cs-project-page__button-text-postfix">Google Play</div>
                   </div>
                 </a>
               </div>

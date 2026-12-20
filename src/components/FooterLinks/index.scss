@@ -2,10 +2,12 @@
   display: flex;
   gap: var(--size-xl);
   flex-wrap: wrap;
-  justify-content: space-between;
   align-self: stretch;
-  align-items: flex-end;
   margin-top: var(--size-mx2);
+
+  &__group {
+    flex: 1;
+  }
 
   &__group:last-child:nth-child(2) {
     text-align: right;
@@ -14,8 +16,13 @@
   &__list {
     list-style: none;
     display: flex;
-    gap: var(--size-lg);
+    column-gap: var(--size-lg);
     justify-content: flex-start;
+    flex-wrap: wrap;
+
+    li {
+      margin-top: var(--size-md);
+    }
   }
 
   &__group:last-child:nth-child(2) &__list {
@@ -23,7 +30,7 @@
   }
 
   @media (max-width: 768px) {
-    justify-content: center;
+    flex-direction: column;
 
     &__group {
       text-align: center !important;

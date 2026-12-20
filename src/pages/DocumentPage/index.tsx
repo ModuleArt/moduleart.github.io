@@ -1,4 +1,4 @@
-import { FC } from 'react'
+import { FC, Fragment } from 'react'
 import { PageMeta } from '@/components/PageMeta'
 import { Props } from './Props'
 import './index.scss'
@@ -23,9 +23,10 @@ export const DocumentPage: FC<Props> = ({ project, document }) => {
           <div key={`block--${index}`} className="document-page__block">
             {title && <h2 className="document-page__subtitle">{title}</h2>}
             {header?.map((item, index) => (
-              <p key={`header--${index}`} className="document-page__paragraph">
-                {item}
-              </p>
+              <Fragment key={`header--${index}`}>
+                {item.title && <h3 className="document-page__paragraph-title">{item.title}</h3>}
+                <p className="document-page__paragraph-body">{item.body}</p>
+              </Fragment>
             ))}
             {list && (
               <ul className="document-page__list">
@@ -37,9 +38,10 @@ export const DocumentPage: FC<Props> = ({ project, document }) => {
               </ul>
             )}
             {footer?.map((item, index) => (
-              <p key={`footer--${index}`} className="document-page__paragraph">
-                {item}
-              </p>
+              <Fragment key={`footer--${index}`}>
+                {item.title && <h3 className="document-page__paragraph-title">{item.title}</h3>}
+                <p className="document-page__paragraph-body">{item.body}</p>
+              </Fragment>
             ))}
           </div>
         ))}

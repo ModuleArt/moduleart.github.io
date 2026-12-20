@@ -12,7 +12,7 @@
   }
 
   &__block {
-    margin-top: var(--size-mx);
+    margin-top: var(--size-xl);
   }
 
   &__subtitle {
@@ -21,7 +21,12 @@
     color: var(--color-primary);
   }
 
-  &__paragraph {
+  &__paragraph-title {
+    font-size: var(--font-size-md);
+    margin: 0 0 var(--size-sm) 0;
+  }
+
+  &__paragraph-body {
     margin-bottom: var(--size-lg);
 
     &:last-child {
