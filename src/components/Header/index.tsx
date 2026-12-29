@@ -23,7 +23,7 @@ export const Header: FC = () => {
           <Link text="GitHub" href="https://github.com/ModuleArt" />
         </li>
         <li>
-          <Link text="Discord" href="https://discord.gg/rJ7u2uPbY6" />
+          <Link text="Discord" href="https://discord.gg/m8DCRNzVDZ" />
         </li>
         <li>
           <Link text="About" href="/about" internal />
