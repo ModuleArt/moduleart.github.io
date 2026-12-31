@@ -74,7 +74,6 @@
     width: 100%;
     position: relative;
     z-index: 1;
-    user-select: none;
   }
 
   &__screenshot {
@@ -86,7 +85,6 @@
     border-radius: 30px;
     overflow: hidden;
     filter: var(--shadow-xl);
-    user-select: none;
 
     & > img {
       width: 100%;
@@ -98,17 +96,15 @@
   &__screenshot-desktop {
     width: 112%;
     margin: -4% -6% 0 -6%;
-    user-select: none;
   }
 
   &__app-icon {
     filter: var(--shadow-lg);
-    user-select: none;
   }
 
   &__title {
     font-size: var(--font-size-mx);
-    margin: var(--size-lg) 0;
+    margin: var(--size-xl) 0 var(--size-lg) 0;
     font-weight: var(--font-weight-lg);
     line-height: var(--font-size-mx2);
     color: var(--color-primary);
@@ -150,61 +146,6 @@
     }
   }
 
-  &__button-holder {
-    display: flex;
-    flex-direction: column;
-    padding: var(--size-md);
-
-    &--disabled {
-      pointer-events: none;
-      opacity: 0.3;
-    }
-  }
-
-  &__button-holder:hover &__button {
-    filter: var(--shadow-xl);
-    transform: translateY(calc(var(--size-md) * -1));
-  }
-
-  &__button {
-    border: none;
-    padding: var(--size-md) var(--size-lg);
-    display: flex;
-    align-items: center;
-    border-radius: var(--size-md);
-    cursor: pointer;
-    text-decoration: none;
-    justify-content: center;
-    background: var(--color-primary);
-    color: var(--color-bg);
-    filter: var(--shadow-lg);
-    transition:
-      filter var(--duration-t),
-      transform var(--duration-t);
-
-    img {
-      filter: invert(1);
-      margin-right: var(--size-md);
-    }
-  }
-
-  &__button-text {
-    display: flex;
-    flex-direction: column;
-    text-align: left;
-  }
-
-  &__button-text-prefix {
-    opacity: 0.5;
-    font-size: var(--font-size-sm);
-    margin-bottom: calc(-1 * var(--size-sm));
-    margin-top: var(--size-xs);
-  }
-
-  &__button-text-postfix {
-    font-size: var(--font-size-md);
-  }
-
   &__head {
     min-height: calc(100vh - 360px);
     display: flex;
@@ -231,7 +172,6 @@
     cursor: pointer;
     transform: rotate(90deg);
     padding: var(--size-xl);
-    user-select: none;
 
     & > img {
       animation: jumping-vertical 1s infinite;
@@ -292,12 +232,6 @@
       object-position: left;
       height: 580px;
       margin: -1% -6% 0 -6%;
-    }
-  }
-
-  @media (max-width: 440px) {
-    &__button-holder {
-      width: calc(100% - var(--size-mx));
     }
   }
 }

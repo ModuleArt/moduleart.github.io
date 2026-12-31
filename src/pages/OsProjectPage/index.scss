@@ -3,10 +3,6 @@
     text-align: center;
   }
 
-  &__app-icon {
-    user-select: none;
-  }
-
   &__title {
     font-size: var(--font-size-mx);
     margin: var(--size-xl) 0 var(--size-lg) 0;
@@ -27,57 +23,6 @@
     animation-name: mount-slide;
     animation-duration: var(--duration-t);
     flex-wrap: wrap;
-  }
-
-  &__button-holder {
-    display: flex;
-    flex-direction: column;
-    padding: var(--size-md);
-  }
-
-  &__button-holder:hover &__button--primary {
-    filter: var(--shadow-xl);
-    transform: translateY(calc(var(--size-md) * -1));
-  }
-
-  &__button {
-    border: none;
-    padding: var(--size-lg) var(--size-xl);
-    display: flex;
-    align-items: center;
-    border-radius: var(--size-md);
-    cursor: pointer;
-    background: var(--color-substrate);
-    text-decoration: none;
-    justify-content: center;
-
-    img {
-      margin-right: var(--size-md);
-    }
-
-    &--primary {
-      background: var(--color-primary);
-      color: var(--color-bg);
-      filter: var(--shadow-lg);
-      transition:
-        filter var(--duration-t),
-        transform var(--duration-t);
-
-      img {
-        filter: invert(1);
-      }
-    }
-  }
-
-  &__button-version {
-    opacity: 0.5;
-    margin-left: var(--size-md);
-  }
-
-  &__button-label {
-    font-size: var(--font-size-sm);
-    color: var(--color-text);
-    margin-top: var(--size-lg);
   }
 
   &__tile-heading {
@@ -149,7 +94,6 @@
     margin-top: var(--size-xl);
     flex: 1;
     object-fit: contain;
-    user-select: none;
   }
 
   @media (max-width: 768px) {

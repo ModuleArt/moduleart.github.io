@@ -2,6 +2,11 @@
   padding: 0;
   margin: 0;
   box-sizing: border-box;
+
+  &::selection {
+    background-color: rgba(0, 0, 0, 0.99);
+    color: var(--color-bg);
+  }
 }
 
 body,
@@ -34,6 +39,7 @@ code {
 img {
   vertical-align: top;
   -webkit-user-drag: none;
+  user-select: none;
 }
 
 a {

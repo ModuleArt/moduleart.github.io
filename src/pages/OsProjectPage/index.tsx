@@ -16,6 +16,7 @@ import { ProjectsList } from '@/components/ProjectsList'
 import { getPlatformIcon } from '@/utils/platform'
 import { FooterLinks } from '@/components/FooterLinks'
 import { cacheify } from '@/utils/cacheify'
+import { Button } from '@/components/Button'
 
 export const OsProjectPage: FC<Props> = ({ project }) => {
   const [isLatestReleaseLoading, setIsLatestReleaseLoading] = useState(true)
@@ -153,34 +154,31 @@ export const OsProjectPage: FC<Props> = ({ project }) => {
         ) : (
           <div className="os-project-page__buttons">
             {latestRelease.assets.map((asset) => (
-              <div className="os-project-page__button-holder" key={asset.download.fileExtension}>
-                <a className="os-project-page__button os-project-page__button--primary" href={asset.downloadUrl}>
-                  <img width={24} height={24} src={getPlatformIcon(asset.download.platform)} alt="Download" />
-                  <span className="os-project-page__button-text">Download</span>
-                  <span className="os-project-page__button-version">{latestRelease.version}</span>
-                </a>
-                <span className="os-project-page__button-label">
-                  {asset.download.requirements}, {asset.download.fileExtension}, {asset.size}
-                </span>
-              </div>
+              <Button
+                key={asset.download.fileExtension}
+                href={asset.downloadUrl}
+                imgSrc={getPlatformIcon(asset.download.platform)}
+                text="Download"
+                textAfter={latestRelease.version}
+                isPrimary
+                description={`${asset.download.requirements}, ${asset.download.fileExtension}, ${asset.size}`}
+              />
             ))}
-            <div className="os-project-page__button-holder">
-              <a className="os-project-page__button" href={`https://github.com/${project.githubPath}`} target="_blank">
-                <img width={24} height={24} src="/assets/images/icons/google-material-icons/ic:baseline-code.svg" alt="" />
-                <span className="os-project-page__button-text">GitHub</span>
-              </a>
-              <span className="os-project-page__button-label">
-                ☆ {projectData.stars} stars, {projectData.openedIssues} issues
-              </span>
-            </div>
+            <Button
+              href={`https://github.com/${project.githubPath}`}
+              imgSrc="/assets/images/icons/google-material-icons/ic:baseline-code.svg"
+              text="GitHub"
+              description={`☆ ${projectData.stars} stars, ${projectData.openedIssues} issues`}
+              isNewTab
+            />
             {project.donateUrl && (
-              <div className="os-project-page__button-holder">
-                <a className="os-project-page__button" href={project.donateUrl} target="_blank">
-                  <img width={24} height={24} src="/assets/images/icons/google-material-icons/ic:baseline-attach-money.svg" alt="" />
-                  <span className="os-project-page__button-text">Donate</span>
-                </a>
-                <span className="os-project-page__button-label">Open Collective</span>
-              </div>
+              <Button
+                href={project.donateUrl}
+                imgSrc="/assets/images/icons/google-material-icons/ic:baseline-attach-money.svg"
+                text="Donate"
+                description="Open Collective"
+                isNewTab
+              />
             )}
           </div>
         )}

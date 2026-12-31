@@ -4,6 +4,7 @@ import './index.scss'
 import { PageMeta } from '@/components/PageMeta'
 import { Props } from './Props'
 import { FooterLinks } from '@/components/FooterLinks'
+import { Button } from '@/components/Button'
 
 export const CsProjectPage: FC<Props> = ({ project }) => {
   const iosUrl = 'https://apps.apple.com/app/id6742550265'
@@ -44,24 +45,22 @@ export const CsProjectPage: FC<Props> = ({ project }) => {
             <h1 className="cs-project-page__title">{project.title}</h1>
             <h2 className="cs-project-page__description">{project.shortDescription}</h2>
             <div className="cs-project-page__buttons">
-              <div className="cs-project-page__button-holder">
-                <a className="cs-project-page__button" href={iosUrl} target="_blank">
-                  <img width={32} height={32} src="/assets/images/icons/google-material-icons/ic:baseline-apple.svg" alt="iOS" />
-                  <div className="cs-project-page__button-text">
-                    <div className="cs-project-page__button-text-prefix">Get iOS app on</div>
-                    <div className="cs-project-page__button-text-postfix">App Store</div>
-                  </div>
-                </a>
-              </div>
-              <div className="cs-project-page__button-holder">
-                <a className="cs-project-page__button" href={androidUrl} target="_blank">
-                  <img width={32} height={32} src="/assets/images/icons/google-material-icons/ic:baseline-android.svg" alt="Android" />
-                  <div className="cs-project-page__button-text">
-                    <div className="cs-project-page__button-text-prefix">Get Android app on</div>
-                    <div className="cs-project-page__button-text-postfix">Google Play</div>
-                  </div>
-                </a>
-              </div>
+              <Button
+                href={iosUrl}
+                imgSrc="/assets/images/icons/google-material-icons/ic:baseline-apple.svg"
+                textAbove="Get iOS app on"
+                text="App Store"
+                isPrimary
+                isNewTab
+              />
+              <Button
+                href={androidUrl}
+                imgSrc="/assets/images/icons/google-material-icons/ic:baseline-android.svg"
+                textAbove="Get Android app on"
+                text="Google Play"
+                isPrimary
+                isNewTab
+              />
             </div>
             <div>
               <Link className="cs-project-page__scroll-to-desktop-button" onClick={scrollToDesktop} text="Looking for a PC version?" />
@@ -206,24 +205,23 @@ export const CsProjectPage: FC<Props> = ({ project }) => {
       </div>
 
       <div className="cs-project-page__buttons cs-project-page__buttons--centered">
-        <div className="cs-project-page__button-holder">
-          <a className="cs-project-page__button" href={macosUrl}>
-            <img width={32} height={32} src="/assets/images/icons/google-material-icons/ic:baseline-apple.svg" alt="macOS" />
-            <div className="cs-project-page__button-text">
-              <div className="cs-project-page__button-text-prefix">Get macOS app on</div>
-              <div className="cs-project-page__button-text-postfix">App Store</div>
-            </div>
-          </a>
-        </div>
-        <div className="cs-project-page__button-holder cs-project-page__button-holder--disabled">
-          <a className="cs-project-page__button" href={windowsUrl}>
-            <img width={32} height={32} src="/assets/images/icons/google-material-icons/ic:baseline-window.svg" alt="Windows" />
-            <div className="cs-project-page__button-text">
-              <div className="cs-project-page__button-text-prefix">Get Windows app</div>
-              <div className="cs-project-page__button-text-postfix">Soon</div>
-            </div>
-          </a>
-        </div>
+        <Button
+          href={macosUrl}
+          imgSrc="/assets/images/icons/google-material-icons/ic:baseline-apple.svg"
+          isPrimary
+          textAbove="Get macOS app on"
+          text="App Store"
+          isNewTab
+        />
+        <Button
+          href={windowsUrl}
+          imgSrc="/assets/images/icons/google-material-icons/ic:baseline-window.svg"
+          isPrimary
+          textAbove="Get Windows app"
+          text="Soon"
+          isDisabled
+          isNewTab
+        />
       </div>
 
       {project.footerLinks && <FooterLinks groups={project.footerLinks} />}
